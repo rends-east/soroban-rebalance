@@ -1,0 +1,10 @@
+# Cargo configuration for AURA Protocol.
+#
+# Contracts are compiled to the `wasm32v1-none` target via `stellar contract
+# build` (preferred) or the `cargo wasm` alias below. We intentionally do NOT
+# set `build.target` here, so `cargo test` keeps running the unit and
+# integration suites natively on the host.
+
+[alias]
+# Release WASM build of every contract crate in the workspace.
+wasm = "build --target wasm32v1-none --release"

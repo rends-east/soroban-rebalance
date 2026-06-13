@@ -1,0 +1,38 @@
+[workspace]
+resolver = "2"
+members = ["contracts/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+authors = ["AURA Protocol contributors"]
+repository = "https://github.com/aura-protocol/aura-soroban"
+homepage = "https://github.com/aura-protocol/aura-soroban"
+rust-version = "1.81"
+
+[workspace.dependencies]
+# Soroban SDK. Targets Stellar Protocol 23+. See rust-toolchain.toml for the
+# pinned compiler and the `wasm32v1-none` build target.
+soroban-sdk = "26"
+
+# Release profile for on-chain WASM.
+#
+# `opt-level = "z"` + `lto` keeps the deployed .wasm small (every byte costs
+# rent and upload fees). `overflow-checks` stays ON deliberately: a silent
+# wrap-around in financial arithmetic is a vulnerability, not a micro-opt. We
+# would rather the contract trap than mint phantom shares.
+[profile.release]
+opt-level = "z"
+overflow-checks = true
+debug = 0
+strip = "symbols"
+debug-assertions = false
+panic = "abort"
+codegen-units = 1
+lto = true
+
+# Same as `release` but keeps debug assertions + logs, used when debugging a
+# deployment on a test network.
+[profile.release-with-logs]
+inherits = "release"
+debug-assertions = true

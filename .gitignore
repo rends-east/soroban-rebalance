@@ -1,0 +1,22 @@
+# Rust / Cargo build artifacts
+/target
+**/target
+**/*.rs.bk
+
+# Compiled WASM (the build directory above already covers these, kept explicit)
+*.wasm
+
+# Stellar / Soroban local state
+.soroban/
+.stellar/
+
+# Editor / OS noise
+.DS_Store
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# Local environment overrides
+.env
+.env.local
